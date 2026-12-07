@@ -2,23 +2,23 @@ import logging
 import time
 import typing
 import uuid
-from textwrap import dedent
 from typing import TextIO
 
 from BaseClasses import MultiWorld, Tutorial
 from entrance_rando import ERPlacementState
-
+from .locations.menu import hp_bar_location
+from .locations.tower import talking_candy_location
 from worlds.AutoWorld import WebWorld, World
-
 from .component import setup_candy_box_2_component
 from .expected_client_version import EXPECTED_CLIENT_VERSION
-from .items import CandyBox2Item, CandyBox2ItemName, candy_box_2_base_id, filler_items, items, item_groups, create_items
-from .locations import CandyBox2LocationName, location_descriptions, locations
+from .items import CandyBox2Item, CandyBox2ItemName, filler_items, items, item_groups, create_items
+from .locations import locations
 from .options import CandyBox2Options, candy_box_2_options_groups
-from .regions import can_reach_room, connect_entrances, create_regions
-from .rooms import CandyBox2Room, entrance_friendly_names
-from .rules import CandyBox2RulesPackage, generate_rules_package, generate_rules_package_goal_rule, GoalCondition
-from .warnings import CandyBox2Warning, CandyBox2UnstableApworldWarning, CandyBox2NoGoalConditionWarning
+from .regions import connect_entrances, create_regions
+from .rooms import entrance_friendly_names
+from .goal_condition import GoalCondition
+from .rules_package import CandyBox2RulesPackage, generate_rules_package, generate_rules_package_goal_rule
+from .generation_diagnostics import CandyBox2Warning, CandyBox2UnstableApworldWarning, CandyBox2NoGoalConditionWarning
 
 
 class CandyBox2WebWorld(WebWorld):
@@ -33,7 +33,7 @@ class CandyBox2WebWorld(WebWorld):
         )
     ]
 
-    location_descriptions = {location.value: description for location, description in location_descriptions.items()}
+    location_descriptions = {location.name: location.description for location in locations}
     option_groups = candy_box_2_options_groups
     bug_report_page = "https://github.com/vicr123/candy-box-2/issues"
 
@@ -44,7 +44,7 @@ class CandyBox2World(World):
     game = "Candy Box 2"
     web = CandyBox2WebWorld()
     base_id = 1
-    location_name_to_id = {name.value: location.id for name, location in locations.items()}
+    location_name_to_id = {location.name: location.id for location in locations}
     item_name_to_id = {name.value: data.code for name, data in items.items() if data.code is not None}
     item_name_groups = item_groups
     options_dataclass = CandyBox2Options
@@ -217,11 +217,11 @@ class CandyBox2World(World):
 
     def generate_basic(self) -> None:
         if not self.should_randomize_hp_bar:
-            self.get_location(CandyBox2LocationName.HP_BAR_UNLOCK).place_locked_item(
+            self.get_location(hp_bar_location.name).place_locked_item(
                 self.create_item(CandyBox2ItemName.HP_BAR)
             )
         if GoalCondition.PLAY_STONES in self.goal_conditions():
-            self.get_location(CandyBox2LocationName.TALKING_CANDY).place_locked_item(
+            self.get_location(talking_candy_location.name).place_locked_item(
                 self.create_item(CandyBox2ItemName.TALKING_CANDY)
             )
 

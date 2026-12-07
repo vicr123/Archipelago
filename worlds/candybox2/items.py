@@ -3,7 +3,6 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, NamedTuple
 
 from BaseClasses import Item, ItemClassification
-from .locations import extra_location_count
 
 if TYPE_CHECKING:
     from . import CandyBox2World
@@ -456,6 +455,8 @@ def font_trap_count(world: "CandyBox2World"):
     return world.font_traps
 
 def create_items(world: "CandyBox2World"):
+    from .locations import extra_location_count
+
     for name, data in items.items():
         required_amount = data.required_amount(world)
         for _ in range(required_amount):
