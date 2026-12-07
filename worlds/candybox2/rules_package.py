@@ -7,7 +7,7 @@ from .locations.sea import purple_fin_location
 from .regions import CandyBox2Region, CandyBox2RoomRegion
 from .rooms import CandyBox2Room, entrance_friendly_names
 from rule_builder.rules import Rule, True_, False_
-from .rules import room_parents, rule_item, rule_room, weapon_is_at_least, can_brew, rule_location
+from .rules import room_parents, rule_item, rule_room, weapon_is_at_least, can_brew, rule_location, CandyBox2RuleMethod
 from .expected_client_version import EXPECTED_CLIENT_VERSION
 from .goal_condition import GoalCondition
 from .items import CandyBox2ItemName, items
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 class CandyBox2RulesPackage(JSONEncoder):
     expected_client_version: str
     locations: dict[str, "CandyBox2LocationData"]
-    location_rules: dict[str, Rule]
+    location_rules: dict[str, list["CandyBox2RuleMethod"]]
     room_rules: dict["CandyBox2Room", Rule]
     location_parents: dict[str, CandyBox2Room]
     room_exits: dict["CandyBox2Room", list["CandyBox2Room"]]
@@ -65,10 +65,10 @@ class CandyBox2RulesPackage(JSONEncoder):
     def add_location_rule(
         self,
         location: str,
-        rule: Rule | None,
+        rule: list[CandyBox2RuleMethod],
         parent: CandyBox2Room | None,
     ):
-        if rule is not None:
+        if len(rule) != 0:
             self.location_rules[location] = rule
         self.location_parents[location] = parent
 
@@ -78,7 +78,7 @@ class CandyBox2RulesPackage(JSONEncoder):
     def assign_room_exits(self, room: "CandyBox2Room", exits: list["CandyBox2Room"]):
         self.room_exits[room] = exits
 
-    def default(self, o):
+    def default(self, o: "CandyBox2RulesPackage"):
         return {
             "expectedClientVersion": o.expected_client_version,
             "locations": {location.id: name for name, location in o.locations.items()},
@@ -89,7 +89,12 @@ class CandyBox2RulesPackage(JSONEncoder):
             },
             "roomExits": {room.value: [exit.value for exit in exits] for room, exits in o.room_exits.items()},
             "rules": {
-                "locations": {o.locations[location].id: rule.to_dict() for location, rule in o.location_rules.items()},
+                "locations": {o.locations[location].id: [
+                    {
+                        "explanation": individual_rule.explanation,
+                        "rule": individual_rule.rule.to_dict()
+                    } for individual_rule in rule
+                ] for location, rule in o.location_rules.items()},
                 "rooms": {room: rule.to_dict() for room, rule in o.room_rules.items()},
             },
             "goal": {rule_name: rule.to_dict() for rule_name, rule in o.goal_rules.items()},
@@ -100,9 +105,13 @@ class CandyBox2RulesPackage(JSONEncoder):
     def apply_location_rules(self, world: "CandyBox2World", player: int):
         for target, rule in self.location_rules.items():
             try:
+                rule_builder_rule = True_()
+                for individual_rule in rule:
+                    rule_builder_rule = rule_builder_rule | individual_rule.rule
+
                 world.set_rule(
                     world.get_location(target),
-                    rule,
+                    rule_builder_rule,
                 )
             except KeyError:
                 pass
@@ -173,12 +182,9 @@ def generate_rules_package():
 
 def generate_rules_package_location_rules(rules_package: CandyBox2RulesPackage):
     for location in locations:
-        rule = False_()
-        for location_rule in location.rules:
-            rule = rule | location_rule.rule
         rules_package.add_location_rule(
             location.name,
-            rule,
+            location.rules,
             location.parent_region
         )
 
