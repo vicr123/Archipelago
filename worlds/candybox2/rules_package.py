@@ -105,7 +105,7 @@ class CandyBox2RulesPackage(JSONEncoder):
     def apply_location_rules(self, world: "CandyBox2World", player: int):
         for target, rule in self.location_rules.items():
             try:
-                rule_builder_rule = True_()
+                rule_builder_rule = False_()
                 for individual_rule in rule:
                     rule_builder_rule = rule_builder_rule | individual_rule.rule
 
