@@ -102,9 +102,9 @@ def generate_filter_categories():
 
 def extra_location_count(world: "CandyBox2World"):
     extras = 0
-    extras += world.font_traps
+    extras += world.resolved_options.font_traps
 
-    if world.grimoires == 2:
+    if world.resolved_options.grimoires == 2:
         # Individual spells add extra locations for each extra spell that can be obtained
         extras += 4
 

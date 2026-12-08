@@ -97,7 +97,7 @@ class HasStartWeapon(Rule["CandyBox2World"], game="Candy Box 2"):
 
     @override
     def _instantiate(self, world: "CandyBox2World") -> Rule.Resolved:
-        return self.Resolved(weapon=self.weapon, starting_weapon=world.starting_weapon, player=world.player, caching_enabled=getattr(world, "rule_caching_enabled", False))
+        return self.Resolved(weapon=self.weapon, starting_weapon=world.resolved_options.starting_weapon, player=world.player, caching_enabled=getattr(world, "rule_caching_enabled", False))
 
     class Resolved(Rule.Resolved):
         weapon: "CandyBox2ItemName"
@@ -162,13 +162,13 @@ class HasCount(Rule["CandyBox2World"], game="Candy Box 2"):
         def item_count(self, state: CollectionState, player: int):
             if self.item == "chocolate":
                 return (
-                    state.count(CandyBox2ItemName.CHOCOLATE_BAR, player)
-                    + (4 * state.count(CandyBox2ItemName.FOUR_CHOCOLATE_BARS, player))
-                    + (3 * state.count(CandyBox2ItemName.THREE_CHOCOLATE_BARS, player))
+                    state.count(CandyBox2ItemName.CHOCOLATE_BAR.value, player)
+                    + (4 * state.count(CandyBox2ItemName.FOUR_CHOCOLATE_BARS.value, player))
+                    + (3 * state.count(CandyBox2ItemName.THREE_CHOCOLATE_BARS.value, player))
                 )
             if self.item == "lollipop":
-                return state.count(CandyBox2ItemName.THREE_LOLLIPOPS, player) * 3 + state.count(
-                    CandyBox2ItemName.LOLLIPOP, player
+                return state.count(CandyBox2ItemName.THREE_LOLLIPOPS.value, player) * 3 + state.count(
+                    CandyBox2ItemName.LOLLIPOP.value, player
                 )
             raise Exception("Tried to evaluate a count expression with invalid item name")
 
@@ -184,13 +184,20 @@ class HasCount(Rule["CandyBox2World"], game="Candy Box 2"):
 
         @override
         def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
-            return [
+            messages: list[JSONMessagePart] = [
                 {"type": "text", "text": "Has "},
                 self.json_ineq(),
                 {"type": "color", "color": "salmon", "text": str(self.required)},
                 {"type": "text", "text": " "},
-                {"type": "color", "color": "blue", "text": self.item},
+                {"type": "color", "color": "blue", "text": self.item}
             ]
+            if state is not None:
+                messages += [
+                    {"type": "text", "text": " (currently have "},
+                    {"type": "color", "color": "salmon", "text": str(self.item_count(state, self.player))},
+                    {"type": "text", "text": ")"}
+                ]
+            return messages
 
         def json_ineq(self) -> JSONMessagePart:
             match self.inequality:

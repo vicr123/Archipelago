@@ -13,7 +13,7 @@ from .component import setup_candy_box_2_component
 from .expected_client_version import EXPECTED_CLIENT_VERSION
 from .items import CandyBox2Item, CandyBox2ItemName, filler_items, items, item_groups, create_items
 from .locations import locations
-from .options import CandyBox2Options, candy_box_2_options_groups
+from .options import CandyBox2Options, candy_box_2_options_groups, CandyBox2ResolvedOptions
 from .regions import connect_entrances, create_regions
 from .rooms import entrance_friendly_names
 from .goal_condition import GoalCondition
@@ -51,12 +51,9 @@ class CandyBox2World(World):
     options: CandyBox2Options
     topology_present = True
 
-    should_randomize_hp_bar: bool
-    starting_weapon: int
-    progressive_jump: bool
-    grimoires: int
-    pains_au_chocolat: int
-    font_traps: int
+    ut_can_gen_without_yaml = True
+
+    resolved_options: CandyBox2ResolvedOptions
 
     entrance_randomisation: ERPlacementState = None
     original_entrances: list[tuple[str, str]]
@@ -69,9 +66,6 @@ class CandyBox2World(World):
 
     def __init__(self, multiworld, player):
         super().__init__(multiworld, player)
-        self.should_randomize_hp_bar = False
-        self.starting_weapon = 0
-        self.progressive_jump = False
         self.original_entrances: list[tuple[str, str]] = []
         self.calculated_entrances: list[tuple[str, str]] = []
 
@@ -88,41 +82,14 @@ class CandyBox2World(World):
         return hasattr(self.multiworld, "re_gen_passthrough")
 
     def generate_early(self) -> None:
+        self.resolved_options = CandyBox2ResolvedOptions.from_slot_data(self.multiworld.re_gen_passthrough["Candy Box 2"]["genOptions"]) \
+            if self.is_ut_regen() \
+            else CandyBox2ResolvedOptions.from_options(self.options)
+
         if GoalCondition.PLAY_STONES in self.goal_conditions() and self.options.goal_play_stones.value == False:
             warning = CandyBox2NoGoalConditionWarning(self)
             warning.issue_warning()
             CandyBox2World.warnings += [warning]
-
-        self.should_randomize_hp_bar = (
-            self.multiworld.re_gen_passthrough["Candy Box 2"]["defaults"]["hpBarRandomized"]
-            if self.is_ut_regen()
-            else self.options.randomise_hp_bar.value
-        )
-        self.starting_weapon = (
-            self.multiworld.re_gen_passthrough["Candy Box 2"]["defaults"]["weapon"]
-            if self.is_ut_regen()
-            else self.options.starting_weapon.value
-        )
-        self.progressive_jump = (
-            self.multiworld.re_gen_passthrough["Candy Box 2"]["defaults"]["progressiveJump"]
-            if self.is_ut_regen()
-            else self.options.progressive_jump.value
-        )
-        self.grimoires = (
-            self.multiworld.re_gen_passthrough["Candy Box 2"]["defaults"]["grimoires"]
-            if self.is_ut_regen()
-            else self.options.grimoires.value
-        )
-        self.pains_au_chocolat = (
-            self.multiworld.re_gen_passthrough["Candy Box 2"]["defaults"]["painsAuChocolat"]
-            if self.is_ut_regen()
-            else self.options.pain_au_chocolat_count.value
-        )
-        self.font_traps = (
-            self.multiworld.re_gen_passthrough["Candy Box 2"]["defaults"]["fontTraps"]
-            if self.is_ut_regen()
-            else self.options.font_traps.value
-        )
 
     def create_regions(self) -> None:
         return create_regions(self)
@@ -140,16 +107,13 @@ class CandyBox2World(World):
     def connect_entrances(self) -> None:
         self.calculated_entrances = connect_entrances(self)
 
-    def interpret_slot_data(self, slot):
-        return slot
-
     def goal_conditions(self) -> list[GoalCondition]:
         goal_conditions = []
-        if self.options.goal_play_stones.value:
+        if self.resolved_options.goal_play_stones:
             goal_conditions += [GoalCondition.PLAY_STONES]
-        if self.options.goal_die_to_castle_trap_room.value:
+        if self.resolved_options.goal_die_to_castle_trap_room:
             goal_conditions += [GoalCondition.DIE_TO_CASTLE_TRAP_ROOM]
-        if self.options.goal_swim.value:
+        if self.resolved_options.goal_swim:
             goal_conditions += [GoalCondition.SWIM_3000_METERS]
 
         if len(goal_conditions) == 0:
@@ -181,13 +145,10 @@ class CandyBox2World(World):
             "health": {"teapot": self.options.teapot_hp.value},
             "defaults": {
                 "weapon": self.options.starting_weapon.value,
-                "hpBarRandomized": self.options.randomise_hp_bar.value,
-                "progressiveJump": self.options.progressive_jump.value,
                 "grimoires": self.options.grimoires.value,
-                "painsAuChocolat": self.options.pain_au_chocolat_count.value,
-                "fontTraps": self.options.font_traps.value,
             },
-            "goalConditions": [condition.name for condition in self.goal_conditions()]
+            "goalConditions": [condition.name for condition in self.goal_conditions()],
+            "genOptions": self.resolved_options.write_slot_data()
         }
 
 
@@ -216,7 +177,7 @@ class CandyBox2World(World):
             spoiler_handle.write(f"{entrance_friendly_names[entrance[0]]} -> {entrance_friendly_names[entrance[1]]}\n")
 
     def generate_basic(self) -> None:
-        if not self.should_randomize_hp_bar:
+        if not self.resolved_options.should_randomize_hp_bar:
             self.get_location(hp_bar_location.name).place_locked_item(
                 self.create_item(CandyBox2ItemName.HP_BAR)
             )
