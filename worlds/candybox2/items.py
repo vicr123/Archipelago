@@ -367,7 +367,7 @@ item_groups = {
     },
     "Lollipops": {
         CandyBox2ItemName.LOLLIPOP.value,
-        CandyBox2ItemName.LOLLIPOP.value,
+        CandyBox2ItemName.THREE_LOLLIPOPS.value,
     },
     "Candies": {
         CandyBox2ItemName.CANDY.value,
