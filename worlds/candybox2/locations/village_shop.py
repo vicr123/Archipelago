@@ -43,7 +43,7 @@ shop_chocolate_bar_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=can_farm_candies(),
-            explanation="Requires a nontrivial amount of candies to purchase"
+            explanation="Requires that you have enough a significant amount of candy production to purchase"
         )
     ]
 )
@@ -65,7 +65,7 @@ shop_candy_merchant_hat_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=can_farm_candies(),
-            explanation="Requires a significant amount of candies to purchase"
+            explanation="Requires that you have enough a significant amount of candy production to purchase"
         )
     ]
 )

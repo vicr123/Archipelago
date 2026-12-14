@@ -18,7 +18,7 @@ quest_hell_clear_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.PINK_ENCHANTED_GLOVES) &
                 has_weapon(CandyBox2ItemName.ENCHANTED_MONKEY_WIZARD_STAFF)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat the devil"
         )
     ]
 )

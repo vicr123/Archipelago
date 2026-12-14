@@ -17,7 +17,7 @@ quest_the_hole_tribal_warrior_defeated_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS) &
                 armor_is_at_least(CandyBox2ItemName.LIGHTWEIGHT_BODY_ARMOUR)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat a Tribal Warrior and can also escape the hole if you get trapped"
         )
     ]
 )
@@ -31,15 +31,15 @@ quest_the_hole_desert_fortress_key_location = CandyBox2LocationData(
                 can_escape_hole() &
                 can_fly()
             ),
-            explanation="TODO"
+            explanation="Requires that you can jump to the chest and can also escape the hole if you get trapped"
         ),
         CandyBox2RuleMethod(
             rule=(
-                    can_escape_hole() &
-                    can_brew(False) &
-                    rule_item(CandyBox2ItemName.SPONGE)
+                can_escape_hole() &
+                can_brew(False) &
+                rule_item(CandyBox2ItemName.SPONGE)
             ),
-            explanation="TODO"
+            explanation="Requires that you can brew an antigrav potion to float over the top of the spikes leading to the chest, and have a way to escape"
         )
     ]
 )
@@ -50,7 +50,7 @@ quest_the_hole_heart_pendant_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=can_jump(),
-            explanation="TODO"
+            explanation="Requires that you can jump to the chest"
         )
     ]
 )
@@ -61,7 +61,7 @@ quest_the_hole_black_magic_grimoire_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=can_escape_hole() & rule_item(CandyBox2ItemName.SPONGE),
-            explanation="TODO"
+            explanation="Requires that you can fit in the pipe leading to the chest, and have a way to escape"
         )
     ]
 )
@@ -77,7 +77,7 @@ quest_the_hole_four_chocolate_bars_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS) &
                 armor_is_at_least(CandyBox2ItemName.LIGHTWEIGHT_BODY_ARMOUR)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat the Tribal Warriors and can also escape"
         )
     ]
 )

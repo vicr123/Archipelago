@@ -16,7 +16,7 @@ quest_forest_clear_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS) &
                 armor_is_at_least(CandyBox2ItemName.LIGHTWEIGHT_BODY_ARMOUR)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat the enemies in the forest"
         ),
         CandyBox2RuleMethod(
             rule=can_fly(),

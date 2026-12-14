@@ -17,7 +17,7 @@ quest_xinopherydon_clear_location = CandyBox2LocationData(
                     rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS)
                 )
             ),
-            explanation="Can reach the xinopherydon by flying and have a casting weapon to be able to defeat it"
+            explanation="Requires that you can reach the xinopherydon by flying and have a casting weapon to be able to defeat it"
         ),
         CandyBox2RuleMethod(
             rule=(
@@ -29,7 +29,7 @@ quest_xinopherydon_clear_location = CandyBox2LocationData(
                     rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS)
                 )
             ),
-            explanation="Can reach the xinopherydon with an antigrav potion and have a casting weapon to be able to defeat it"
+            explanation="Requires that you can reach the xinopherydon with an antigrav potion and have a casting weapon to be able to defeat it"
         ),
     ]
 )
@@ -42,14 +42,14 @@ quest_xinopherydon_unicorn_horn_location = CandyBox2LocationData(
             rule=(
                 can_fly()
             ),
-            explanation="Can reach the chest by flying"
+            explanation="Requires that you can clear the platforming challenge by flying"
         ),
         CandyBox2RuleMethod(
             rule=(
                 can_brew(False) &
                 can_jump()
             ),
-            explanation="Can reach the chest with an antigrav potion"
+            explanation="Requires that you can clear the platforming challenge using an antigrav potion"
         ),
     ]
 )

@@ -10,7 +10,7 @@ quest_x_clear_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN),
-            explanation="Octopus King Crown gives you confidence"
+            explanation="Requires that you have extra confidence"
         )
     ]
 )

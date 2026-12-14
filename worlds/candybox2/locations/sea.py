@@ -12,7 +12,7 @@ sponge_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=sea_entrance(),
-            explanation="TODO"
+            explanation="Requires that you have enough stamina to survive the first bits of the sea"
         )
     ]
 )
@@ -23,7 +23,7 @@ shell_powder_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=sea_entrance(),
-            explanation="TODO"
+            explanation="Requires that you have enough stamina to survive the first bits of the sea"
         )
     ]
 )
@@ -34,7 +34,7 @@ red_fin_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=(can_beat_sharks() & rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS)),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to survive until the Red Shark spawns"
         )
     ]
 )
@@ -50,7 +50,7 @@ green_fin_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.PINK_ENCHANTED_GLOVES) &
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to survive until the Green Shark spawns"
         )
     ]
 )
@@ -70,7 +70,7 @@ purple_fin_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.UNICORN_HORN) &
                 rule_item(CandyBox2ItemName.SPONGE)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to survive until the Purple Shark spawns"
         )
     ]
 )
@@ -108,22 +108,22 @@ class CandyBox2SeaDynamicLocation(CandyBox2DynamicLocationGenerator):
         if index > (purple_fin_appears_at - green_fin_appears_at) / 2:
             return [CandyBox2RuleMethod(
                 rule=rule_location(purple_fin_location),
-                explanation="Can travel this far if you are expected to get the purple fin"
+                explanation="Requires that you are strong enough to survive until the Purple Shark spawns"
             )]
         elif index > (green_fin_appears_at - red_fin_appears_at) / 2:
             return [CandyBox2RuleMethod(
                 rule=rule_location(green_fin_location),
-                explanation="Can travel this far if you are expected to get the green fin"
+                explanation="Requires that you are strong enough to survive until the Green Shark spawns"
             )]
         elif index > red_fin_appears_at / 2:
             return [CandyBox2RuleMethod(
                 rule=rule_location(purple_fin_location),
-                explanation="Can travel this far if you are expected to get the red fin"
+                explanation="Requires that you are strong enough to survive until the Red Shark spawns"
             )]
         else:
             return [CandyBox2RuleMethod(
                 rule=rule_location(purple_fin_location),
-                explanation="Can travel this far if you are expected to check any sea locations"
+                explanation="Requires that you are strong enough to survive until the Purple Shark spawns"
             )]
 
     def parent_region(self, index: int) -> "CandyBox2Room":

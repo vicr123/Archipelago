@@ -43,7 +43,7 @@ forge_polished_silver_sword_location = CandyBox2LocationData(
     rules=[
         CandyBox2RuleMethod(
             rule=can_farm_candies() & rule_location(forge_iron_axe_location),
-            explanation="TODO"
+            explanation="Available once iron axe is purchased, requires that you have enough a significant amount of candy production to purchase"
         )
     ]
 )
@@ -58,7 +58,7 @@ forge_lightweight_body_armour_location = CandyBox2LocationData(
                 rule_location(cave_exit_location) &
                 rule_location(forge_polished_silver_sword_location)
             ),
-            explanation="TODO"
+            explanation="Available once polished silver sword is purchased, requires that you have enough a significant amount of candy production to purchase and that the cave is accessible"
         )
     ]
 )
@@ -73,7 +73,7 @@ forge_scythe_location = CandyBox2LocationData(
                 rule_room(CandyBox2Room.DRAGON) &
                 rule_location(forge_lightweight_body_armour_location)
             ),
-            explanation="TODO"
+            explanation="Available once lightweight body armour is purchased, requires that you have enough a significant amount of candy production to purchase and that the dragon is accessible"
         )
     ]
 )

@@ -17,7 +17,7 @@ quest_monkey_wizard_clear_location = CandyBox2LocationData(
                 weapon_is_at_least(CandyBox2ItemName.TROLLS_BLUDGEON) &
                 armor_is_at_least(CandyBox2ItemName.LIGHTWEIGHT_BODY_ARMOUR)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat the Naked Monkey Wizard"
         ),
         CandyBox2RuleMethod(
             rule=rule_item(CandyBox2ItemName.PURPLE_FIN),

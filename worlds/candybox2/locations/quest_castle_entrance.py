@@ -1,7 +1,6 @@
 from ..items import CandyBox2ItemName
 from ..rooms import CandyBox2Room
-from ..rules import CandyBox2RuleMethod, no_conditions, can_farm_candies, can_fly, weapon_is_at_least, rule_item, \
-    armor_is_at_least
+from ..rules import CandyBox2RuleMethod, can_fly, weapon_is_at_least, rule_item, armor_is_at_least
 from .structs import CandyBox2LocationData
 
 
@@ -16,7 +15,7 @@ quest_castle_entrance_clear_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS) &
                 armor_is_at_least(CandyBox2ItemName.LIGHTWEIGHT_BODY_ARMOUR)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat the knights"
         ),
         CandyBox2RuleMethod(
             rule=can_fly(),
@@ -35,7 +34,7 @@ quest_castle_knight_body_armour_get_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_JASPERS) &
                 armor_is_at_least(CandyBox2ItemName.LIGHTWEIGHT_BODY_ARMOUR)
             ),
-            explanation="TODO"
+            explanation="Requires that you are strong enough to defeat the knights"
         )
     ]
 )

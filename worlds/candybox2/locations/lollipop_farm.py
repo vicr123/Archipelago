@@ -35,12 +35,12 @@ class CandyBox2LollipopFarmDynamicLocation(CandyBox2DynamicLocationGenerator):
         if index <= 100:
             return [CandyBox2RuleMethod(
                 rule=can_grow_lollipops(),
-                explanation="TODO"
+                explanation="Requires that enough lollipops are planted in the lollipop farm for modest production"
             )]
 
         return [CandyBox2RuleMethod(
             rule=can_farm_lollipops(),
-            explanation="TODO"
+            explanation="Requires that enough lollipops are planted in the lollipop farm for significant production"
         )]
 
     def parent_region(self, index: int) -> "CandyBox2Room":

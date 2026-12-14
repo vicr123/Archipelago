@@ -16,7 +16,7 @@ talking_candy_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.A_STONE) &
                 rule_item(CandyBox2ItemName.Y_STONE)
             ),
-            explanation="Available once PLAY stones are collected"
+            explanation="Requires that you have the PLAY stones to place in the tower"
         ),
     ]
 )

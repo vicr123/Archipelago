@@ -14,7 +14,7 @@ quest_developer_clear_location = CandyBox2LocationData(
                 can_cast(CandyBox2Castable.BLACK_HOLE) &
                 can_cast(CandyBox2Castable.TELEPORT)
             ),
-            explanation="TODO"
+            explanation="Requires that you can cause the developer to spawn a black hole on top of himself, while you escape unscathed"
         )
     ]
 )

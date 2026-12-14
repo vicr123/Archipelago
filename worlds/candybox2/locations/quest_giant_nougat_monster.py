@@ -15,7 +15,7 @@ quest_giant_nougat_monster_clear_location = CandyBox2LocationData(
                 rule_item(CandyBox2ItemName.BOOTS_OF_INTROSPECTION) &
                 rule_item(CandyBox2ItemName.OCTOPUS_KING_CROWN_WITH_OBSIDIAN)
             ),
-            explanation="Available once shop is unlocked"
+            explanation="Requires that you are strong enough to defeat the giant nougat monster"
         )
     ]
 )
