@@ -1,0 +1,3 @@
+[submodule "worlds/candybox2"]
+	path = worlds/candybox2
+	url = https://github.com/vicr123/candy-box-2-apworld.git
